@@ -1,0 +1,11 @@
+{
+  "id": "rextokenx",
+  "name": "RexTokenX",
+  "version": "1.0.0",
+  "description": "High-performance token system for Minecraft networks",
+  "url": "https://rexsystems.me",
+  "authors": [
+    "RexSystems"
+  ],
+  "main": "me.rexsystems.rextokenx.velocity.RexTokenX"
+}

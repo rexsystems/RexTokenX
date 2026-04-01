@@ -1,0 +1,6 @@
+name: RexTokenX
+version: 1.0.0
+main: me.rexsystems.rextokenx.bungee.RexTokenXBungee
+author: RexSystems
+description: High-performance token system for BungeeCord
+depends: []

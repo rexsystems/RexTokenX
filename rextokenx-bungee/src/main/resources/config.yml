@@ -1,0 +1,45 @@
+# RexTokenX Configuration
+# Author: RexSystems | https://rexsystems.me
+
+# Security: This token MUST match the token in every Spigot server's config.yml.
+# Change this to a unique, random string. Do NOT leave it as default.
+security-token: "CHANGE-ME-TO-A-RANDOM-SECRET"
+
+# Database Configuration
+database:
+  # Type: sqlite or mysql
+  type: sqlite
+  # MySQL/MariaDB settings (only used if type is mysql)
+  host: localhost
+  port: 3306
+  database: rextokenx
+  username: root
+  password: ""
+  pool-size: 10
+
+# Token Settings
+tokens:
+  starting-amount: 0
+  max-amount: 1000000000
+
+# Command Aliases (in addition to /rtx and /tokens)
+command-aliases:
+  - tshop
+  - tokenshop
+
+# Messages (MiniMessage format)
+messages:
+  prefix: "<gray>[<gold>RexTokenX</gold>]</gray> "
+  no-permission: "<red>You don't have permission to do that!"
+  player-not-found: "<red>Player not found!"
+  invalid-amount: "<red>Invalid amount! Must be a positive number."
+  tokens-balance: "<green>You have <yellow>{tokens}</yellow> tokens."
+  tokens-added: "<green>You received <yellow>{amount}</yellow> tokens!"
+  tokens-removed: "<red>You lost <yellow>{amount}</yellow> tokens!"
+  tokens-set: "<green>Your tokens have been set to <yellow>{amount}</yellow>!"
+  insufficient-tokens: "<red>You don't have enough tokens!"
+  admin-give: "<green>Gave <yellow>{amount}</yellow> tokens to <yellow>{player}</yellow>!"
+  admin-take: "<red>Took <yellow>{amount}</yellow> tokens from <yellow>{player}</yellow>!"
+  admin-set: "<green>Set <yellow>{player}</yellow>'s tokens to <yellow>{amount}</yellow>!"
+  shop-purchased: "<green>Successfully purchased <yellow>{item}</yellow> for <yellow>{cost}</yellow> tokens!"
+  shop-insufficient-tokens: "<red>You need <yellow>{cost}</yellow> tokens! You have <yellow>{balance}</yellow>."

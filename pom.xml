@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>me.rexsystems</groupId>
+    <artifactId>RexTokenX-Parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>RexTokenX</name>
+    <description>High-performance token system for Minecraft networks</description>
+    <url>https://rexsystems.me</url>
+
+    <developers>
+        <developer>
+            <name>RexSystems</name>
+            <organization>RexSystems</organization>
+            <organizationUrl>https://rexsystems.me</organizationUrl>
+        </developer>
+    </developers>
+
+    <modules>
+        <module>rextokenx-velocity</module>
+        <module>rextokenx-spigot</module>
+        <module>rextokenx-common</module>
+        <module>rextokenx-bungee</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>placeholderapi</id>
+            <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
+        </repository>
+    </repositories>
+</project>

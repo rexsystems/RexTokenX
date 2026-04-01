@@ -1,0 +1,13 @@
+name: RexTokenX
+version: 1.0.0
+main: me.rexsystems.rextokenx.spigot.RexTokenXSpigot
+api-version: 1.20
+author: RexSystems
+website: https://rexsystems.me
+description: High-performance token system for Minecraft networks
+softdepend: [PlaceholderAPI]
+commands:
+  rtx:
+    description: RexTokenX main command
+    usage: /<command> [subcommand]
+    aliases: [tokens, token, rextokenx]

@@ -1,0 +1,257 @@
+# RexTokenX Shop Configuration
+# Author: RexSystems | https://rexsystems.me
+#
+# SERVER-SPECIFIC ITEMS:
+# You can make items appear only on specific servers using "allowed-servers"
+# 
+# Examples:
+#   allowed-servers: []                    # Empty or not set = shows on ALL servers
+#   allowed-servers: ["survival"]          # Only shows on survival server
+#   allowed-servers: ["skyblock", "creative"]  # Shows on skyblock AND creative
+#
+# Server names are from server.properties -> "server-name" field
+# Make sure the names match exactly!
+
+# Shop GUI Settings
+gui:
+  title: "<gold><bold>Token Shop"
+  size: 54  # Must be 9, 18, 27, 36, 45, or 54
+  
+  # Navigation items
+  navigation:
+    previous-page:
+      enabled: true
+      slot: 45
+      material: ARROW
+      name: "<yellow><bold>← Previous Page"
+      lore:
+        - "<gray>Click to go back"
+    
+    next-page:
+      enabled: true
+      slot: 53
+      material: ARROW
+      name: "<yellow><bold>Next Page →"
+      lore:
+        - "<gray>Click to continue"
+    
+    close:
+      enabled: true
+      slot: 49
+      material: BARRIER
+      name: "<red><bold>Close"
+      lore:
+        - "<gray>Click to close the shop"
+    
+    info:
+      enabled: true
+      slot: 4
+      material: NETHER_STAR
+      name: "<aqua><bold>Your Balance"
+      lore:
+        - "<gray>Tokens: <yellow>{balance}"
+        - ""
+        - "<gray>Click items to purchase!"
+
+# Shop Categories/Pages
+pages:
+  # Page 1 - Ranks
+  ranks:
+    title: "<gold><bold>Ranks Shop"
+    icon:
+      material: DIAMOND
+      name: "<gold><bold>Ranks"
+      lore:
+        - "<gray>Purchase premium ranks!"
+    items:
+      # Decorative filler item (no cost or commands = not purchasable)
+      filler-1:
+        slot: 0
+        material: GRAY_STAINED_GLASS_PANE
+        name: " "
+        lore: []
+      
+      vip:
+        slot: 10
+        material: EMERALD
+        name: "<green><bold>VIP Rank"
+        lore:
+          - "<gray>Get VIP rank with"
+          - "<gray>awesome perks!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 1000
+        commands:
+          - "lp user {player} parent set vip"
+        # allowed-servers: []  # Empty or not set = available on all servers
+        # allowed-servers: ["survival", "skyblock"]  # Only on these servers
+      
+      vip-plus:
+        slot: 11
+        material: DIAMOND
+        name: "<aqua><bold>VIP+ Rank"
+        lore:
+          - "<gray>Get VIP+ rank with"
+          - "<gray>even better perks!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 2500
+        commands:
+          - "lp user {player} parent set vipplus"
+      
+      mvp:
+        slot: 12
+        material: GOLD_BLOCK
+        name: "<gold><bold>MVP Rank"
+        lore:
+          - "<gray>Get MVP rank with"
+          - "<gray>the best perks!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 5000
+        commands:
+          - "lp user {player} parent set mvp"
+      
+      # Decorative info item (no cost/commands = not purchasable)
+      info-ranks:
+        slot: 13
+        material: BOOK
+        name: "<aqua><bold>Rank Information"
+        lore:
+          - "<gray>Ranks give you access to"
+          - "<gray>exclusive perks and features!"
+          - ""
+          - "<yellow>Choose wisely!"
+  
+  # Page 2 - Crates
+  crates:
+    title: "<gold><bold>Crates Shop"
+    icon:
+      material: CHEST
+      name: "<purple><bold>Crates"
+      lore:
+        - "<gray>Purchase mystery crates!"
+    items:
+      common-crate:
+        slot: 10
+        material: CHEST
+        name: "<white><bold>Common Crate"
+        lore:
+          - "<gray>Open a common crate"
+          - "<gray>with basic rewards!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 100
+        commands:
+          - "crate give {player} common 1"
+      
+      rare-crate:
+        slot: 11
+        material: ENDER_CHEST
+        name: "<blue><bold>Rare Crate"
+        lore:
+          - "<gray>Open a rare crate"
+          - "<gray>with better rewards!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 500
+        commands:
+          - "crate give {player} rare 1"
+      
+      legendary-crate:
+        slot: 12
+        material: SHULKER_BOX
+        name: "<light_purple><bold>Legendary Crate"
+        lore:
+          - "<gray>Open a legendary crate"
+          - "<gray>with epic rewards!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 1500
+        commands:
+          - "crate give {player} legendary 1"
+  
+  # Page 3 - Items
+  items:
+    title: "<gold><bold>Items Shop"
+    icon:
+      material: DIAMOND_SWORD
+      name: "<red><bold>Items"
+      lore:
+        - "<gray>Purchase in-game items!"
+    items:
+      diamond-sword:
+        slot: 10
+        material: DIAMOND_SWORD
+        name: "<aqua><bold>Diamond Sword"
+        lore:
+          - "<gray>A sharp diamond sword!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 50
+        commands:
+          - "give {player} diamond_sword 1"
+      
+      diamond-armor:
+        slot: 11
+        material: DIAMOND_CHESTPLATE
+        name: "<aqua><bold>Diamond Armor Set"
+        lore:
+          - "<gray>Full diamond armor set!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 200
+        commands:
+          - "give {player} diamond_helmet 1"
+          - "give {player} diamond_chestplate 1"
+          - "give {player} diamond_leggings 1"
+          - "give {player} diamond_boots 1"
+      
+      golden-apple:
+        slot: 12
+        material: GOLDEN_APPLE
+        name: "<gold><bold>Golden Apples x16"
+        lore:
+          - "<gray>16 golden apples!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 75
+        commands:
+          - "give {player} golden_apple 16"
+      
+      # Example: Item only available on specific servers
+      survival-key:
+        slot: 20
+        material: TRIPWIRE_HOOK
+        name: "<gold><bold>Survival Crate Key"
+        lore:
+          - "<gray>A special key for"
+          - "<gray>the Survival server!"
+          - ""
+          - "<red><bold>Only on Survival!"
+          - ""
+          - "<yellow>Cost: <gold>{cost} tokens"
+          - ""
+          - "<green>Click to purchase!"
+        cost: 250
+        commands:
+          - "crate give {player} survival 1"
+        allowed-servers: ["survival"]  # Only shows on survival server
