@@ -78,7 +78,9 @@ public class PluginMessageHandler implements Listener {
 
         String expectedToken = getSecurityToken();
         if (!receivedToken.equals(expectedToken)) {
-            plugin.getLogger().warning("[RexTokenX] SECURITY: Received message with INVALID security token from backend!");
+            String recMsg = receivedToken.length() > 4 ? receivedToken.substring(0, 4) + "..." : receivedToken;
+            String expMsg = expectedToken.length() > 4 ? expectedToken.substring(0, 4) + "..." : expectedToken;
+            plugin.getLogger().warning("[RexTokenX] SECURITY: Received message with INVALID security token from backend! (Rec: " + recMsg + ", Exp: " + expMsg + ")");
             return false;
         }
         return true;
