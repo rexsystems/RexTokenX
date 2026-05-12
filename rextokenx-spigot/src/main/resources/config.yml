@@ -26,6 +26,8 @@ database:
 tokens:
   starting-amount: 0
   max-amount: 1000000000
+  # How many entries are shown per page in /rtx top (1-50)
+  top-page-size: 10
 
 # Command Aliases (in addition to /rtx and /tokens)
 command-aliases:
@@ -48,3 +50,9 @@ messages:
   admin-set: "<green>Set <yellow>{player}</yellow>'s tokens to <yellow>{amount}</yellow>!"
   shop-purchased: "<green>Successfully purchased <yellow>{item}</yellow> for <yellow>{cost}</yellow> tokens!"
   shop-insufficient-tokens: "<red>You need <yellow>{cost}</yellow> tokens! You have <yellow>{balance}</yellow>."
+  # /rtx top messages. Placeholders: {page}, {pages}, {rank}, {player}, {tokens}
+  top-header: "<gray><st>          </st> <gold><bold>Token Top</bold></gold> <gray>Page <yellow>{page}</yellow><gray>/<yellow>{pages}</yellow> <st>          </st>"
+  top-entry: "<gray>#<yellow>{rank}</yellow> <white>{player}</white> <dark_gray>- <green>{tokens} <gray>tokens"
+  top-footer: "<gray>Use <yellow>/rtx top <page></yellow> <gray>to navigate."
+  top-empty: "<red>No players are on the leaderboard yet."
+  top-invalid-page: "<red>Invalid page! There are only <yellow>{pages}</yellow> page(s)."

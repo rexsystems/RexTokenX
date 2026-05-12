@@ -3,9 +3,12 @@ package me.rexsystems.rextokenx.bungee.database;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import me.rexsystems.rextokenx.bungee.RexTokenXBungee;
+import me.rexsystems.rextokenx.common.TopEntry;
 
 import java.io.File;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -171,6 +174,42 @@ public class DatabaseManager {
             }
             
             return setTokens(uuid, username, current - amount).thenApply(v -> true);
+        });
+    }
+
+    public CompletableFuture<List<TopEntry>> getTopTokens(int limit, int offset) {
+        return CompletableFuture.supplyAsync(() -> {
+            List<TopEntry> entries = new ArrayList<>();
+            try (Connection conn = getConnection();
+                 PreparedStatement stmt = conn.prepareStatement(
+                     "SELECT username, tokens FROM player_tokens ORDER BY tokens DESC LIMIT ? OFFSET ?")) {
+
+                stmt.setInt(1, Math.max(1, limit));
+                stmt.setInt(2, Math.max(0, offset));
+                ResultSet rs = stmt.executeQuery();
+                while (rs.next()) {
+                    entries.add(new TopEntry(rs.getString("username"), rs.getLong("tokens")));
+                }
+            } catch (SQLException e) {
+                plugin.getLogger().severe("Failed to get top tokens: " + e.getMessage());
+            }
+            return entries;
+        });
+    }
+
+    public CompletableFuture<Integer> countPlayers() {
+        return CompletableFuture.supplyAsync(() -> {
+            try (Connection conn = getConnection();
+                 PreparedStatement stmt = conn.prepareStatement(
+                     "SELECT COUNT(*) FROM player_tokens")) {
+                ResultSet rs = stmt.executeQuery();
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            } catch (SQLException e) {
+                plugin.getLogger().severe("Failed to count players: " + e.getMessage());
+            }
+            return 0;
         });
     }
 

@@ -123,6 +123,11 @@ public class SpigotConfigManager {
         return getConfigLong("tokens.max-amount", 1000000000L);
     }
 
+    public int getTopPageSize() {
+        int size = getConfigInt("tokens.top-page-size", 10);
+        return Math.max(1, Math.min(size, 50));
+    }
+
     // Command aliases
     @SuppressWarnings("unchecked")
     public List<String> getCommandAliases() {
