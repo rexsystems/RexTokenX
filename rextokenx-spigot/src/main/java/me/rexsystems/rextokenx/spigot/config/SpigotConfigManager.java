@@ -2,6 +2,7 @@ package me.rexsystems.rextokenx.spigot.config;
 
 import org.yaml.snakeyaml.Yaml;
 import me.rexsystems.rextokenx.spigot.RexTokenXSpigot;
+import me.rexsystems.rextokenx.common.config.ConfigMigrator;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -31,6 +32,7 @@ public class SpigotConfigManager {
         }
 
         generateSecurityTokenIfDefault(configFile);
+        migrateResource(configFile, "config.yml");
 
         try (InputStream input = new FileInputStream(configFile)) {
             config = yaml.load(input);
@@ -62,12 +64,31 @@ public class SpigotConfigManager {
             plugin.saveResource("shop.yml", false);
         }
 
+        migrateResource(shopFile, "shop.yml");
+
         try (InputStream input = new FileInputStream(shopFile)) {
             shopConfig = yaml.load(input);
             if (shopConfig == null) shopConfig = new HashMap<>();
         } catch (IOException e) {
             plugin.getLogger().severe("Failed to load shop.yml: " + e.getMessage());
             shopConfig = new HashMap<>();
+        }
+    }
+
+    private void migrateResource(File targetFile, String resourceName) {
+        InputStream stream = plugin.getResource(resourceName);
+        if (stream == null) return;
+        try {
+            List<String> added = ConfigMigrator.migrate(targetFile, stream,
+                msg -> plugin.getLogger().info("[RexTokenX] " + msg),
+                msg -> plugin.getLogger().warning("[RexTokenX] " + msg));
+            if (!added.isEmpty()) {
+                plugin.getLogger().info("[RexTokenX] Added " + added.size()
+                    + " missing key(s) to " + resourceName + ": " + String.join(", ", added));
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("[RexTokenX] Migration failed for " + resourceName
+                + ": " + e.getMessage());
         }
     }
 
