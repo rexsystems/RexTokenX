@@ -64,7 +64,8 @@ public class SpigotConfigManager {
             plugin.saveResource("shop.yml", false);
         }
 
-        migrateResource(shopFile, "shop.yml");
+        // Note: shop.yml is user content (pages + items), not schema. Do NOT auto-migrate it,
+        // otherwise removed items would be re-added from the bundled template on every restart.
 
         try (InputStream input = new FileInputStream(shopFile)) {
             shopConfig = yaml.load(input);
