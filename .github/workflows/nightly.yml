@@ -54,16 +54,19 @@ jobs:
             --no-transfer-progress \
             -DskipTests
 
-      - name: Locate built JAR
+      - name: Locate built JARs
         id: jar
         run: |
-          JAR=$(ls target/*.jar | grep -v 'original-' | grep -v 'sources' | grep -v 'javadoc' | head -n 1)
-          if [ -z "$JAR" ]; then
-            echo "::error::No JAR found in target/"
+          JARS=$(ls rextokenx-spigot/target/*.jar rextokenx-bungee/target/*.jar rextokenx-velocity/target/*.jar 2>/dev/null | grep -v 'original-' | grep -v 'sources' | grep -v 'javadoc')
+          if [ -z "$JARS" ]; then
+            echo "::error::No JAR found in the module target/ folders"
             exit 1
           fi
-          echo "path=$JAR" >> "$GITHUB_OUTPUT"
-          echo "name=$(basename "$JAR")" >> "$GITHUB_OUTPUT"
+          {
+            echo "path<<EOF"
+            echo "$JARS"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
