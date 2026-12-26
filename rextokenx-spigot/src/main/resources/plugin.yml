@@ -11,3 +11,7 @@ commands:
     description: RexTokenX main command
     usage: /<command> [subcommand]
     aliases: [tokens, token, rextokenx]
+# Downloaded by the server from Maven Central, so the jar stays small
+libraries:
+  - org.xerial:sqlite-jdbc:3.45.0.0
+  - com.mysql:mysql-connector-j:8.3.0
