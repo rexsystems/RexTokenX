@@ -1,7 +1,7 @@
 name: Publish to Fetch
 
 # Puts RexTokenX on https://fetch.rexsystems.me/plugin/rex-tokenx and sends each new version there.
-# Needs the FETCH_KEY secret (a Fetch API key with "Write drafts" and "Publish").
+# Needs the FETCH_TOKEN secret (a Fetch API key with "Write drafts" and "Publish").
 on:
   push:
     branches: [ main ]
@@ -23,10 +23,10 @@ jobs:
 
       - name: Check for the Fetch key
         env:
-          FETCH_KEY: ${{ secrets.FETCH_KEY }}
+          FETCH_KEY: ${{ secrets.FETCH_TOKEN }}
         run: |
           if [ -z "$FETCH_KEY" ]; then
-            echo "::error::The FETCH_KEY secret is missing. Make a key on fetch.rexsystems.me (Settings, Keys, with Write drafts and Publish) and add it as a FETCH_KEY Actions secret, then re-run this job."
+            echo "::error::The FETCH_TOKEN secret is missing. Make a key on fetch.rexsystems.me (Settings, Keys, with Write drafts and Publish) and add it as a FETCH_TOKEN Actions secret, then re-run this job."
             exit 1
           fi
 
@@ -41,5 +41,5 @@ jobs:
 
       - name: Publish
         env:
-          FETCH_KEY: ${{ secrets.FETCH_KEY }}
+          FETCH_KEY: ${{ secrets.FETCH_TOKEN }}
         run: bash .github/scripts/fetch-publish.sh

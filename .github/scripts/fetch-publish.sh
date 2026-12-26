@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Puts RexTokenX on Fetch (https://fetch.rexsystems.me/plugin/rex-tokenx).
 # Makes the project the first time (page, icon, the three jars, then publishes it all together),
-# and afterwards sends the jars as new versions. Needs FETCH_KEY: a Fetch API key with
+# and afterwards sends the jars as new versions. Needs FETCH_KEY (the FETCH_TOKEN secret): a Fetch API key with
 # "Write drafts" and "Publish".
 set -euo pipefail
 : "${FETCH_KEY:?Add a FETCH_KEY secret: a Fetch API key from Settings, Keys, with Write drafts and Publish}"
