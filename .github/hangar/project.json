@@ -1,0 +1,39 @@
+{
+  "name": "RexTokenX",
+  "repo": "rexsystems/RexTokenX",
+  "description": "Token currency and shop for Velocity, BungeeCord and Paper networks",
+  "category": "economy",
+  "keywords": [
+    "tokens",
+    "currency",
+    "velocity",
+    "bungeecord",
+    "shop"
+  ],
+  "tags": [],
+  "files": [
+    {
+      "glob": "rextokenx-spigot/target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    },
+    {
+      "glob": "rextokenx-velocity/target/*.jar",
+      "platforms": [
+        "VELOCITY"
+      ]
+    },
+    {
+      "glob": "rextokenx-bungee/target/*.jar",
+      "platforms": [
+        "WATERFALL"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.20",
+    "VELOCITY": "3.3",
+    "WATERFALL": "1.20"
+  }
+}
