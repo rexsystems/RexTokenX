@@ -57,7 +57,8 @@ jobs:
           cat log.txt
 
       - name: Check the log
-        run: bash .github/scripts/check-log.sh server/log.txt "RexTokenX-Spigot has been enabled! Mode: STANDALONE" "Database initialized successfully" "RexTokenX-Spigot has been disabled!"
+        run: |
+          bash .github/scripts/check-log.sh server/log.txt "RexTokenX-Spigot has been enabled! Mode: STANDALONE" "Database initialized successfully" "RexTokenX-Spigot has been disabled!"
 
   velocity:
     name: Velocity (newest)
@@ -100,4 +101,5 @@ jobs:
           cat log.txt
 
       - name: Check the log
-        run: bash .github/scripts/check-log.sh proxy/log.txt "Done (" "Loaded plugin rextokenx"
+        run: |
+          bash .github/scripts/check-log.sh proxy/log.txt "Done (" "Loaded plugin rextokenx"

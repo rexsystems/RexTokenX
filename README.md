@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexTokenX logo" width="128">
+</p>
+
 # RexTokenX
 
 **High-performance token system for Minecraft networks**
