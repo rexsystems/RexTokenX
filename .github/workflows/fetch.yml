@@ -1,0 +1,45 @@
+name: Publish to Fetch
+
+# Puts RexTokenX on https://fetch.rexsystems.me/plugin/rex-tokenx and sends each new version there.
+# Needs the FETCH_KEY secret (a Fetch API key with "Write drafts" and "Publish").
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'pom.xml', '.github/fetch/**', '.github/workflows/fetch.yml', '.github/scripts/fetch-publish.sh' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for the Fetch key
+        env:
+          FETCH_KEY: ${{ secrets.FETCH_KEY }}
+        run: |
+          if [ -z "$FETCH_KEY" ]; then
+            echo "::error::The FETCH_KEY secret is missing. Make a key on fetch.rexsystems.me (Settings, Keys, with Write drafts and Publish) and add it as a FETCH_KEY Actions secret, then re-run this job."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build
+        run: mvn -B -ntp clean package -DskipTests
+
+      - name: Publish
+        env:
+          FETCH_KEY: ${{ secrets.FETCH_KEY }}
+        run: bash .github/scripts/fetch-publish.sh

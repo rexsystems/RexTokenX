@@ -1,0 +1,16 @@
+{
+  "type": "plugin",
+  "slug": "rex-tokenx",
+  "title": "RexTokenX",
+  "summary": "A token currency with a menu shop for one server or a whole network, on Paper, Spigot, Velocity and BungeeCord.",
+  "categories": [
+    "economy",
+    "management"
+  ],
+  "license": "AGPL-3.0-only",
+  "links": {
+    "source": "https://github.com/rexsystems/RexTokenX",
+    "issues": "https://github.com/rexsystems/RexTokenX/issues"
+  },
+  "ai": "assisted"
+}
