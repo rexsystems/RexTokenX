@@ -48,10 +48,9 @@ jobs:
             kill -0 $PID 2>/dev/null || break
             sleep 1
           done
-          echo "rtx version" > console
-          echo "rtx top" > console
+          timeout 5 bash -c 'echo "rtx version" > console; echo "rtx top" > console' || true
           sleep 5
-          echo "stop" > console
+          timeout 5 bash -c 'echo "stop" > console' || true
           for i in $(seq 1 60); do kill -0 $PID 2>/dev/null || break; sleep 1; done
           kill -9 $PID 2>/dev/null || true
           cat log.txt
@@ -63,14 +62,14 @@ jobs:
   velocity:
     name: Velocity (newest)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: maven
 
       - name: Build
@@ -95,7 +94,7 @@ jobs:
             sleep 1
           done
           sleep 3
-          echo "end" > console
+          timeout 5 bash -c 'echo "end" > console' || true
           for i in $(seq 1 30); do kill -0 $PID 2>/dev/null || break; sleep 1; done
           kill -9 $PID 2>/dev/null || true
           cat log.txt
